@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="token" content="{{ token }}">
+  <title>JXQi PDF · 本地工具箱</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <button id="home" class="brand"><img src="/static/logo.svg" alt="">JXQi <strong>PDF</strong></button>
+  <div class="status"><svg viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 3.9 9 8.5 11 4.6-2 8.5-6 8.5-11V5z"/><path d="m8.5 12 2.3 2.3 5-5"/></svg>本地处理</div>
+  <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1.2-2 2.8M12 17h.01"/></svg>使用帮助</button>
+</div></header>
+<main class="wrap">
+  <section id="landing">
+    <div class="hero">
+      <div><h1>PDF 工具箱<span>.</span></h1><p>选择一个工具，开始处理你的文档。</p></div>
+      <svg viewBox="0 0 410 155" class="art" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d7d8dc"/></pattern>
+          <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffac76"/><stop offset="1" stop-color="#ff512c"/></linearGradient>
+        </defs>
+        <path d="M155 12H402V143H155Z" fill="url(#dots)"/>
+        <path d="M15 103C86 154 173 111 143 80S72 137 176 125Q200 123 247 89" stroke="#f59270" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 7" fill="none"/>
+        <g stroke-linejoin="round" stroke-width="2">
+          <path d="m211 59 155-40-63 107-27-34-20 15-4-29z" fill="#ff693e" stroke="#fa5b31"/>
+          <path d="m252 78 114-59-98 68-12 20z" fill="#ffe6d5" stroke="#ffede3"/>
+          <path d="m256 107 12-20 12 9z" fill="#b63a19" stroke="#b63a19"/>
+          <path d="m268 87 98-68-63 107z" fill="url(#wing)" stroke="#fa5b31"/>
+        </g>
+        <path d="M202 20v17m-8-8h16m154 61v12m-6-6h12" stroke="#f98b55" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="grid" id="tools"></div>
+  </section>
+  <section id="work" hidden>
+    <button id="back" class="quiet">←　全部工具</button>
+    <div class="toolheading"><div id="symbol"></div><div><h2 id="title"></h2><p id="description"></p></div></div>
+    <div class="panel">
+      <div id="inputArea">
+        <button class="drop" id="drop"><span class="upload"></span><b>选择文件</b><span id="dropHint"></span></button>
+        <div id="list"></div>
+        <div id="settings"></div>
+        <div id="actions" hidden><button id="reset" class="quiet">清空文件</button><button id="run" class="primary"></button></div>
+      </div>
+      <div id="loading" hidden><div class="spinner"></div><h3 id="loadText"></h3><p>请保持此页面打开</p></div>
+      <div id="result" hidden>
+        <div class="check">✓</div><h2 id="doneTitle"></h2><p id="summary"></p>
+        <a id="download" class="primary">下载结果</a>
+        <button class="quiet" id="again">重新开始</button>
+      </div>
+    </div>
+  </section>
+  <aside id="error" role="alert" hidden></aside>
+  <input type="file" id="picker" hidden>
+</main>
+<dialog id="modal">
+  <form method="dialog"><button aria-label="关闭" class="close">×</button></form>
+  <div id="contents"></div>
+</dialog>
+</body>
+</html>
